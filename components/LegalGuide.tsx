@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Scale, FileText, ShieldAlert, BookOpen, ChevronDown, ChevronUp } from 'lucide-react';
+import { Scale, FileText, ShieldAlert, BookOpen, ChevronDown, ChevronUp, AlertCircle } from 'lucide-react';
 
 const LEGAL_TOPICS = [
   {
@@ -28,7 +28,7 @@ const LegalGuide: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-in slide-in-from-bottom-4 duration-500">
       <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
         <h2 className="text-2xl font-bold text-slate-800 mb-2 flex items-center gap-2">
           <Scale className="w-6 h-6 text-indigo-600" />
@@ -42,48 +42,67 @@ const LegalGuide: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-4">
           {LEGAL_TOPICS.map((topic, index) => (
-            <div key={index} className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+            <div 
+              key={index} 
+              className={`bg-white rounded-xl shadow-sm border transition-all ${
+                openIndex === index ? 'border-indigo-300 ring-1 ring-indigo-50' : 'border-slate-200'
+              }`}
+            >
               <button
                 onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                className="w-full flex items-center justify-between p-4 bg-slate-50 hover:bg-slate-100 transition-colors"
+                className="w-full flex items-center justify-between p-4 bg-white hover:bg-slate-50 transition-colors rounded-xl"
               >
-                <div className="flex items-center gap-3 font-semibold text-slate-800">
-                  <div className="text-indigo-600">{topic.icon}</div>
+                <div className="flex items-center gap-4 font-semibold text-slate-800">
+                  <div className={`p-2 rounded-lg ${openIndex === index ? 'bg-indigo-100 text-indigo-700' : 'bg-slate-100 text-slate-600'}`}>
+                    {topic.icon}
+                  </div>
                   {topic.title}
                 </div>
-                {openIndex === index ? <ChevronUp className="w-5 h-5 text-slate-500" /> : <ChevronDown className="w-5 h-5 text-slate-500" />}
+                {openIndex === index ? <ChevronUp className="w-5 h-5 text-indigo-500" /> : <ChevronDown className="w-5 h-5 text-slate-400" />}
               </button>
               {openIndex === index && (
-                <div className="p-4 text-slate-600 text-sm leading-relaxed border-t border-slate-100">
-                  {topic.content}
+                <div className="px-4 pb-4 pt-0">
+                  <div className="pt-4 border-t border-slate-100 text-slate-600 text-sm leading-7">
+                    {topic.content}
+                  </div>
                 </div>
               )}
             </div>
           ))}
         </div>
 
-        <div className="bg-indigo-900 rounded-xl p-6 text-white flex flex-col justify-between">
-          <div>
-            <h3 className="text-xl font-bold mb-4">Quick Tips</h3>
-            <ul className="space-y-4 text-indigo-100">
-              <li className="flex gap-3">
-                <span className="bg-indigo-700 w-6 h-6 rounded-full flex items-center justify-center text-xs flex-shrink-0">1</span>
-                <p className="text-sm">Keep digital copies of all major purchases made for the wedding or household.</p>
-              </li>
-              <li className="flex gap-3">
-                <span className="bg-indigo-700 w-6 h-6 rounded-full flex items-center justify-center text-xs flex-shrink-0">2</span>
-                <p className="text-sm">Discuss whether you will have a joint bank account or separate accounts *before* the wedding.</p>
-              </li>
-              <li className="flex gap-3">
-                <span className="bg-indigo-700 w-6 h-6 rounded-full flex items-center justify-center text-xs flex-shrink-0">3</span>
-                <p className="text-sm">If buying property jointly, understand the implications of co-ownership and loan liability.</p>
-              </li>
-            </ul>
+        <div className="flex flex-col gap-6">
+          <div className="bg-indigo-900 rounded-xl p-8 text-white flex flex-col justify-between shadow-lg relative overflow-hidden">
+             <div className="absolute top-0 right-0 w-32 h-32 bg-white opacity-5 rounded-full -mr-16 -mt-16 pointer-events-none"></div>
+             <div className="absolute bottom-0 left-0 w-24 h-24 bg-indigo-500 opacity-20 rounded-full -ml-12 -mb-12 pointer-events-none"></div>
+            
+            <div className="relative z-10">
+              <h3 className="text-xl font-bold mb-6 flex items-center gap-2">
+                <ShieldAlert className="w-5 h-5 text-indigo-300" />
+                Quick Protection Tips
+              </h3>
+              <ul className="space-y-5 text-indigo-100">
+                <li className="flex gap-4">
+                  <span className="bg-indigo-700 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 border border-indigo-600">1</span>
+                  <p className="text-sm leading-snug">Keep digital copies of all major purchases made for the wedding or household in a personal cloud drive.</p>
+                </li>
+                <li className="flex gap-4">
+                  <span className="bg-indigo-700 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 border border-indigo-600">2</span>
+                  <p className="text-sm leading-snug">Discuss whether you will have a joint bank account or separate accounts <span className="underline decoration-indigo-400">before</span> the wedding.</p>
+                </li>
+                <li className="flex gap-4">
+                  <span className="bg-indigo-700 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 border border-indigo-600">3</span>
+                  <p className="text-sm leading-snug">If buying property jointly, understand the implications of co-ownership and loan liability clearly.</p>
+                </li>
+              </ul>
+            </div>
           </div>
           
-          <div className="mt-8 pt-6 border-t border-indigo-700">
-            <p className="text-xs text-indigo-300 italic">
-              Disclaimer: This information is for educational purposes only and does not constitute legal advice. Always consult a qualified advocate for specific legal issues.
+          <div className="p-4 bg-amber-50 border border-amber-100 rounded-xl text-amber-900 flex gap-3 text-xs leading-relaxed">
+            <AlertCircle className="w-5 h-5 flex-shrink-0 text-amber-600" />
+            <p>
+              <span className="font-semibold block mb-1">Disclaimer</span>
+              This information is for educational purposes only and does not constitute legal advice. Laws change and vary by location. Always consult a qualified advocate for specific legal issues.
             </p>
           </div>
         </div>
